@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot 花名册</title>
+<style>
+  :root{
+    --ink:#15181d; --ink2:#5b626d; --line:#e6e8ec; --bg:#f7f8fa;
+    --card:#ffffff; --accent:#2f6df6; --green:#1a9e5c; --amber:#c47d1a; --grey:#8b929c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:32px 20px 64px; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+  header{margin-bottom:22px}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:-.3px}
+  .sub{color:var(--ink2);font-size:13px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat .k{font-size:12px;color:var(--ink2);margin-bottom:6px}
+  .stat .v{font-size:26px;font-weight:650;letter-spacing:-.5px}
+  .stat .v small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:3px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .panel h2{margin:0;padding:15px 18px;font-size:14px;border-bottom:1px solid var(--line);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{font-size:12px;color:var(--ink2);font-weight:600;background:#fbfbfc;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.name{font-weight:600;white-space:nowrap}
+  td.name .role{display:block;font-weight:400;font-size:11.5px;color:var(--ink2);margin-top:2px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .p-active{background:#e8f7ef;color:var(--green)}
+  .p-idle{background:#fdeee2;color:var(--amber)}
+  .p-new{background:#eef2f8;color:var(--grey)}
+  .tag{display:inline-block;padding:1px 7px;border-radius:6px;background:#f1f3f7;color:var(--ink2);font-size:11.5px;margin-right:4px}
+  .idle-list{margin:0;padding:16px 18px 18px;list-style:none}
+  .idle-list li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .idle-list li:last-child{border-bottom:none}
+  .idle-list .why{color:var(--ink2);font-size:12.5px;margin-left:6px}
+  .empty{padding:18px;color:var(--ink2);font-size:13px}
+  footer{margin-top:18px;color:var(--grey);font-size:12px;line-height:1.7}
+  @media (max-width:720px){
+    body{padding:22px 14px 48px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .panel{overflow-x:auto}
+    table{min-width:660px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Bot 花名册</h1>
+    <div class="sub">共 8 位成员 · 更新于 2026-11-30 10:40（每周一 07:00 自动刷新）</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="k">Bot 总数</div><div class="v">8<small>位</small></div></div>
+    <div class="stat"><div class="k">定时型</div><div class="v">1<small>位</small></div></div>
+    <div class="stat"><div class="k">技能型</div><div class="v">2<small>位</small></div></div>
+    <div class="stat"><div class="k">闲置</div><div class="v">0<small>位</small></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>全员名单</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>名字</th><th>定位</th><th>运行方式</th><th>上次干活</th><th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">小诸葛<span class="role">总管 · Main Bot</span></td>
+          <td>团队调度中枢，协调各 Bot 分工、汇总结果</td>
+          <td><span class="tag">常驻</span>按需唤醒</td>
+          <td>待采集</td>
+          <td><span class="pill p-new">待采集</span></td>
+        </tr>
+        <tr>
+          <td class="name">财务管家<span class="role">财务</span></td>
+          <td>股票基金行情跟踪、财报解读、理财问答</td>
+          <td><span class="tag">常驻</span>按需唤醒</td>
+          <td>待采集</td>
+          <td><span class="pill p-new">待采集</span></td>
+        </tr>
+        <tr>
+          <td class="name">杂活哥<span class="role">杂活</span></td>
+          <td>翻译、找免费资源、比价、购买渠道整理</td>
+          <td><span class="tag">常驻</span>按需唤醒</td>
+          <td>待采集</td>
+          <td><span class="pill p-new">待采集</span></td>
+        </tr>
+        <tr>
+          <td class="name">神算子<span class="role">算命</span></td>
+          <td>八字、紫微、六爻、奇门等命理排盘与解读</td>
+          <td><span class="tag">技能</span>xuanxue-mingli</td>
+          <td>待采集</td>
+          <td><span class="pill p-new">待采集</span></td>
+        </tr>
+        <tr>
+          <td class="name">听心<span class="role">心理</span></td>
+          <td>情绪疏导、关系梳理、沟通咨询</td>
+          <td><span class="tag">技能</span>shendeng-xinli</td>
+          <td>待采集</td>
+          <td><span class="pill p-new">待采集</span></td>
+        </tr>
+        <tr>
+          <td class="name">记忆管家<span class="role">记忆</span></td>
+          <td>长期记忆维护与检索</td>
+          <td><span class="tag">常驻</span>按需唤醒</td>
+          <td>待采集</td>
+          <td><span class="pill p-new">待采集</span></td>
+        </tr>
+        <tr>
+          <td class="name">招聘官<span class="role">招聘</span></td>
+          <td>新建 Bot、招人流程（定位待补全）</td>
+          <td><span class="tag">常驻</span>按需唤醒</td>
+          <td>待采集</td>
+          <td><span class="pill p-new">待采集</span></td>
+        </tr>
+        <tr>
+          <td class="name">花名册<span class="role">名册 · 本人</span></td>
+          <td>每周调研全员状态，生成并维护这一页花名册</td>
+          <td><span class="tag">定时</span>每周一 07:00</td>
+          <td>2026-11-30</td>
+          <td><span class="pill p-active">活跃</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" style="margin-top:20px">
+    <h2>闲置名单</h2>
+    <div class="empty">本周暂无闲置 Bot。首次完整采集后，超过 14 天未干活的成员会出现在这里。</div>
+  </section>
+
+  <footer>
+    状态口径：7 天内干过活 = 活跃；超过 14 天 = 闲置；介于两者之间记为待观察。<br>
+    本页仅收录公开定位与运行信息，不含密钥、账号、密码等敏感内容。
+  </footer>
+
+</div>
+</body>
+</html>
